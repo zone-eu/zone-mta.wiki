@@ -15,7 +15,7 @@ Example bounce handler in Express.js
 
 ```javascript
 server.post('/test-bounce', function(req, res) {
-    console.log('Failed sending from %s to %s. Server responded with "%s",
+    console.log('Failed sending from %s to %s. Server responded with "%s"',
         req.body.returnPath, req.body.to, req.body.response);
     res.send('OK);
 });
