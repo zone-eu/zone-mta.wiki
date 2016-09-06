@@ -1,6 +1,6 @@
 DKIM handling is enabled by default in ZoneMTA but without any DKIM keys nothing is actually signed. ZoneMTA makes a HTTP POST request against configuration management URL which should return correct keys for the upcoming message.
 
-The request is a POST request with content type `application/x-www-form-urlencoded`. The request includes the following POST arguments:
+The request is a POST request against the URL from `getSenderConfig` configuration option with content type `application/x-www-form-urlencoded`. The request includes the following POST arguments:
 
   * **from** is the MAIL FROM address
   * **origin** includes the IP address of the connecting client
