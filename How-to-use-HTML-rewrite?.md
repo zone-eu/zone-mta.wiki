@@ -1,4 +1,4 @@
-> **NB** This information is outdated. ZoneMTA has support for custom plugins that allow rewriting HTML data and more so the interface described here was not needed anymore
+> **NB** This feature is outdated and removed from never ZoneMTA versions. ZoneMTA has support for [custom plugins](https://github.com/zone-eu/zone-mta/tree/master/plugins) that allow rewriting HTML data and more so the interface described here was not needed anymore
 
 ZoneMTA comes bundled with an option to modify all text/html parts inside stored messages. Rewriting is disabled by default but you can enable it with the `rewrite.enabled` option. If enabled then every time ZoneMTA sees a MIME node with Content Type of text/html, it decodes it into a normal string and posts the content to an URL defined by `rewrite.url`. Whatever is returned from that url (assuming it returns with a success code of 200) is then encoded and rewritten in place of the original text/html contents.
 
