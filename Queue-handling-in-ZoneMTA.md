@@ -27,4 +27,6 @@ When ZoneMTA is looking for new messages to deliver, it iterates through recipie
 
 This iteration starts with recipients for the oldest message and continues up to the latest message.
 
+If a recipient is found, ZoneMTA also fetches message metadata from the metadata key. Next the MX for the recipient is resolved and a SMTP connection is initiated. Once SMTP transaction is set up, ZoneMTA fetches all message chunk in the storing order, passes it through SMTP encoder (ensures \r\n line breaks, escapes dots in the beginning of line, adds finishing dot) and pipes it to the receiving SMTP server.
+
 Once a message is delivered ZoneMTA checks if there are any recipient remained for the message and if not, then deletes all message related kesy from the DB.
