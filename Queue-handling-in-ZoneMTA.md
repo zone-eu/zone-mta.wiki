@@ -5,7 +5,7 @@ ZoneMTA uses LevelDB to store and manage message queue on disk. Mail queue has a
   * Quick deletes. In a way the message queue acts more like a cache. You write to it, read once and immediately delete. The average lifetime of a value might be just a single second.
   * Variable sizes. A queued message might be anything from few hundred bytes to hundred megabytes in size. There is no average message size, so it is hard to optimise for it
 
-ZoneMTA stores message body in chunks where every chunk gets indexed by an incrementing ID value
+ZoneMTA stores message body in chunks in the receiving order where every chunk gets indexed by an incrementing ID value
 
   1. message [MSGID] 000001 (64kb chunk)
   1. message [MSGID] 000002 (64kb chunk)
@@ -27,6 +27,6 @@ When ZoneMTA is looking for new messages to deliver, it iterates through recipie
 
 This iteration starts with recipients for the oldest message and continues up to the latest message.
 
-If a recipient is found, ZoneMTA also fetches message metadata from the metadata key. Next the MX for the recipient is resolved and a SMTP connection is initiated. Once SMTP transaction is set up, ZoneMTA fetches all message chunk in the storing order, passes it through SMTP encoder (ensures \r\n line breaks, escapes dots in the beginning of line, adds finishing dot) and pipes it to the receiving SMTP server.
+If a recipient is found, ZoneMTA also fetches message metadata from the metadata key. Next the MX for the recipient is resolved and a SMTP connection is initiated. Once SMTP transaction is set up, ZoneMTA fetches all message chunks in the storing order, passes these through the SMTP encoder (ensures \r\n line breaks, escapes dots in the beginning of line, adds finishing dot) and pipes it to the receiving SMTP server.
 
-Once a message is delivered ZoneMTA checks if there are any recipient remained for the message and if not, then deletes all message related kesy from the DB.
+Once a message is delivered ZoneMTA checks if there are any recipients remained for the message and if not, then deletes all message related kesy from the DB.
