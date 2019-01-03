@@ -25,11 +25,6 @@ ZoneMTA is a Modern, high performance, plugin driven outbound SMTP relay (MTA/MS
 *   Email Address Internationalization ([EAI](https://datatracker.ietf.org/wg/eai/about/)) and SMTPUTF8 extension. Send mail to unicode addresses like _андрис@уайлддак.орг_
 *   Delivery to HTTP using POST instead of SMTP
 
-Check the [WIKI](https://github.com/zone-eu/zone-mta/wiki) for more details
-
-
-
-
 High Performance, send milions of emails per day on standard hardware.
 
 Higly Scalable, You can proxy incoming requests to several nodes, those nodes can use one single Database if required
